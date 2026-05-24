@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { X, Mail, Building2, Briefcase, Users, Loader2, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, Mail, Building2, Briefcase, Loader2, CheckCircle2, Sparkles } from 'lucide-react';
 import { formatCurrencyFull } from '@/lib/utils';
 
 interface Props {
@@ -15,7 +15,6 @@ export default function LeadCaptureModal({ auditPublicId, totalMonthlySavings, o
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
-  const [teamSize, setTeamSize] = useState('');
   const [honeypot, setHoneypot] = useState(''); // bots fill this
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -38,7 +37,6 @@ export default function LeadCaptureModal({ auditPublicId, totalMonthlySavings, o
           email,
           company: company || undefined,
           role: role || undefined,
-          teamSize: teamSize ? parseInt(teamSize) : undefined,
           honeypot,
         }),
       });
@@ -86,7 +84,7 @@ export default function LeadCaptureModal({ auditPublicId, totalMonthlySavings, o
               </h2>
               <p className="text-gray-400 text-sm">
                 We found <strong className="text-emerald-400">{formatCurrencyFull(totalMonthlySavings)}/month</strong> in savings.
-                Get the full breakdown delivered to your inbox — and we'll flag new optimizations as they arise.
+                Get the full breakdown delivered to your inbox — and we&apos;ll flag new optimizations as they arise.
               </p>
             </>
           ) : (
