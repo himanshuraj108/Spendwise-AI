@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
+import Link from 'next/link';
 import type { AuditResult, PublicAuditData } from '@/types';
 import { formatCurrencyFull, getBaseUrl, getSavingsTierBg, getSavingsTierColor } from '@/lib/utils';
 import LeadCaptureModal from '@/components/LeadCaptureModal';
@@ -54,7 +55,9 @@ export default function ResultsPage() {
     let timer: NodeJS.Timeout;
 
     if (hasLeadParam || isSavedCaptured) {
-      setLeadCaptured(true);
+      setTimeout(() => {
+        setLeadCaptured(true);
+      }, 0);
       if (hasLeadParam) {
         localStorage.setItem(`lead_captured_${publicId}`, 'true');
       }
@@ -153,12 +156,12 @@ export default function ResultsPage() {
       <div className="relative z-10 max-w-4xl mx-auto px-4 py-8">
         {/* Nav */}
         <div className="flex items-center justify-between mb-8">
-          <a href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-500 to-blue-600 flex items-center justify-center">
               <Zap className="w-3.5 h-3.5 text-white" />
             </div>
             <span className="font-bold text-white">SpendWise AI</span>
-          </a>
+          </Link>
           <div className="flex items-center gap-3">
             <ShareButton publicId={publicId} />
             {!leadCaptured && (
@@ -190,8 +193,8 @@ export default function ResultsPage() {
                 {formatCurrencyFull(totalAnnualSavings)} per year
               </div>
               <p className="text-gray-400 text-sm">
-                You're currently spending {formatCurrencyFull(totalCurrentSpend)}/mo. 
-                Our audit found {formatCurrencyFull(totalMonthlySavings)}/mo you don't need to pay.
+                You&apos;re currently spending {formatCurrencyFull(totalCurrentSpend)}/mo. 
+                Our audit found {formatCurrencyFull(totalMonthlySavings)}/mo you don&apos;t need to pay.
               </p>
             </div>
           ) : (
@@ -200,12 +203,12 @@ export default function ResultsPage() {
                 <CheckCircle2 className="w-6 h-6 text-blue-400" />
                 <span className="text-blue-400 text-sm font-medium uppercase tracking-wider">Well Optimized</span>
               </div>
-              <h2 className="text-3xl font-bold text-white mb-2">You're spending well.</h2>
+              <h2 className="text-3xl font-bold text-white mb-2">You&apos;re spending well.</h2>
               <p className="text-gray-400">
                 Current spend: {formatCurrencyFull(totalCurrentSpend)}/mo — No significant savings found for your stack and team size.
               </p>
               <p className="text-gray-500 text-sm mt-2">
-                We don't manufacture savings. Your AI stack is well-calibrated.
+                We don&apos;t manufacture savings. Your AI stack is well-calibrated.
               </p>
             </div>
           )}
@@ -250,7 +253,7 @@ export default function ResultsPage() {
               <div>
                 <p className="text-white text-sm font-medium mb-1">Stay updated as your stack grows</p>
                 <p className="text-gray-400 text-sm">
-                  What's optimized today may not be tomorrow. Get notified when new cost optimizations apply to your stack.
+                  What&apos;s optimized today may not be tomorrow. Get notified when new cost optimizations apply to your stack.
                 </p>
                 {!leadCaptured && (
                   <button
@@ -351,12 +354,12 @@ export default function ResultsPage() {
         {/* ── RUN ANOTHER AUDIT ─────────────────────────────────────────────── */}
         <div className="text-center py-8 border-t border-white/5">
           <p className="text-gray-500 text-sm mb-4">Changed your stack? Run a new audit anytime.</p>
-          <a
+          <Link
             href="/audit"
             className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/8 border border-white/10 text-white text-sm px-6 py-3 rounded-xl transition-all"
           >
             Run New Audit <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
 
         {/* Footer */}
